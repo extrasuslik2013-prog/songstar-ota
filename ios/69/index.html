@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' blob: data: https://*.yandex.net https://*.mzstatic.com https://coverartarchive.org https://*.archive.org https://*.dzcdn.net; media-src 'self' blob: https://*.yandex.net https://*.yandex.ru; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.anthropic.com https://lrclib.net https://itunes.apple.com https://musicbrainz.org https://coverartarchive.org https://api.deezer.com capacitor: http://localhost:*" />
+  <title>SongStar</title>
+  <script type="module" crossorigin src="./assets/index-C_1zYIcX.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-XKyaHtl9.js">
+  <link rel="modulepreload" crossorigin href="./assets/BasicParser-CAKX4pyu.js">
+  <link rel="modulepreload" crossorigin href="./assets/Util-PL7HM4ys.js">
+  <link rel="modulepreload" crossorigin href="./assets/APEv2Parser-DyixTVtr.js">
+  <link rel="modulepreload" crossorigin href="./assets/TokenizerView-Wd9Jl7QX.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-DibkGQB8.css">
+</head>
+<body>
+  <div id="artBg" class="art-bg" aria-hidden="true"></div>
+  <canvas id="bgfx" hidden></canvas>
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="starGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" style="stop-color: var(--g1)" />
+        <stop offset=".55" style="stop-color: var(--g2)" />
+        <stop offset="1" style="stop-color: var(--g3)" />
+      </linearGradient>
+      <symbol id="sparkle" viewBox="0 0 100 100">
+        <path d="M50 0C50 27.6 72.4 50 100 50C72.4 50 50 72.4 50 100C50 72.4 27.6 50 0 50C27.6 50 50 27.6 50 0Z" />
+      </symbol>
+      <filter id="goo" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="blur" />
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo" />
+        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+      </filter>
+      <symbol id="i-eq" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1" /><circle cx="15" cy="6" r="2" /><circle cx="9" cy="12" r="2" /><circle cx="17" cy="18" r="2" /></symbol>
+      <symbol id="i-guitar" viewBox="0 0 24 24"><path d="M14.5 9.5L21 3" /><path d="M18 3l3 3" /><path d="M13 8.6a3 3 0 0 0-3.6.2 2 2 0 0 1-1.9.5 3.6 3.6 0 0 0-3.8 5.8l4.2 4.2a3.6 3.6 0 0 0 5.8-3.8 2 2 0 0 1 .5-1.9 3 3 0 0 0 .2-3.6z" /><circle cx="9.5" cy="14.5" r="1.3" /></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" /><circle cx="12" cy="12" r="6.5" /></symbol>
+      <symbol id="i-doc-up" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /><path d="M12 18v-6M9.5 14.5L12 12l2.5 2.5" /></symbol>
+      <symbol id="i-mag" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7" /><path d="M20.5 20.5l-5-5" /><path d="M10.5 6.8l1 2.7 2.7 1-2.7 1-1 2.7-1-2.7-2.7-1 2.7-1z" fill="currentColor" stroke="none" /></symbol>
+      <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5" /><path d="M4.2 3.8v4.4h4.4" /></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor" stroke="none" /></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></symbol>
+      <symbol id="i-magic" viewBox="0 0 24 24"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z" /><path d="M19 15v5M16.5 17.5h5" /></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" /></symbol>
+      <symbol id="i-emo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M8.5 14.5c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2" /><path d="M9 9.5v.5M15 9.5v.5" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.2L6 21z" /></symbol>
+      <symbol id="i-translate" viewBox="0 0 24 24"><path d="M3 5h10M8 3v2M5 5c.5 3.5 3 6.5 7 8M11 5c-.5 3.5-3 6.5-7 8" /><path d="M13 21l4-9 4 9M14.4 18h5.2" /></symbol>
+      <symbol id="i-split" viewBox="0 0 24 24"><path d="M3 12h6" /><path d="M9 12c3 0 3-6 6-6h6M9 12h12M9 12c3 0 3 6 6 6h6" /></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5" /><path d="M3.5 3.5v5h5" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" /></symbol>
+      <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M10 8v5l4.5-2.5z" /><path d="M8 21h8" /></symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 4h4v4M4 20L20 4M20 16v4h-4M14.5 14.5L20 20M4 4l5 5" /></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" /><path d="M9 12l2 2 4-4" /></symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5" /></symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand"><svg class="brand-star"><use href="#sparkle" fill="url(#starGrad)" /></svg>SongStar</div>
+    <div id="viewSeg" class="seg desktop-only" role="tablist"><button type="button" data-v="music">Music</button><button type="button" data-v="board" class="on">Board</button></div>
+    <div class="top-actions">
+      <select id="bgSel" class="board-only" title="Background: theme colours, a black background that follows the song's mood and energy, or a black background that blinks on the beat">
+        <option value="theme">BG: Theme</option><option value="mood">BG: Mood</option><option value="bpm">BG: BPM blink</option>
+      </select>
+      <button id="castBtn" class="btn icon desktop-only" aria-label="Cast" title="Play on a Chromecast or a TV with Chromecast built in"><span class="cast-ic" aria-hidden="true"></span><span id="castLabel"></span></button>
+      <button id="eqBtn" class="btn icon" title="Equalizer" aria-label="Equalizer"><svg class="ic" aria-hidden="true"><use href="#i-eq" /></svg></button>
+      <button id="gtrBtn" class="btn icon board-only" aria-pressed="true" title="Show or hide the guitar panel" aria-label="Guitar panel"><svg class="ic" aria-hidden="true"><use href="#i-guitar" /></svg></button>
+      <button id="settingsBtn" class="btn icon ghost" title="Settings" aria-label="Settings"><svg class="ic" aria-hidden="true"><use href="#i-gear" /></svg></button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel now">
+      <div class="cover-row">
+        <div class="star-stage" id="starStage">
+          <div class="star-track"></div>
+          <div id="star" class="star"><svg viewBox="0 0 100 100"><use href="#sparkle" fill="url(#starGrad)" /></svg></div>
+        </div>
+        <div class="cover"><img id="cover" alt="" /><div id="coverEmpty" class="cover-empty">♪</div>
+          <div class="cover-spin" aria-hidden="true"></div>
+          <div class="cover-tools">
+            <button id="coverFindBtn" class="cover-btn" disabled title="Find artwork online · press again for the next match">⟳</button>
+            <label id="coverUploadBtn" class="cover-btn disabled" title="Upload your own artwork">⤒<input id="coverInput" type="file" accept="image/*" hidden disabled /></label>
+          </div>
+        </div>
+      </div>
+      <h1 id="title">Nothing on the Board</h1>
+      <p id="artist" class="muted">Pick a song in Music to play it here</p>
+      <p id="boardFrom" class="muted small board-from" hidden></p>
+      <p id="safeInfo" class="small safe-info" hidden></p>
+
+      <div class="player">
+        <button id="playBtn" class="play" disabled>▶</button>
+        <button id="nextBtn" class="next" hidden title="Next">⏭</button>
+        <button id="repeatBtn" class="next repeat" title="Repeat" aria-label="Repeat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3" /><path d="M4 11V9a4 4 0 0 1 4-4h12" /><path d="M7 22l-3-3 3-3" /><path d="M20 13v2a4 4 0 0 1-4 4H4" /></svg><span class="rep1">1</span></button>
+        <button id="boardLike" class="next board-like" hidden title="Add to Liked Songs" aria-label="Add to Liked Songs">♡</button>
+        <button id="safeBtn" class="next safe" title="SafeSong" aria-label="SafeSong"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" /><path d="M9 12l2 2 4-4" /></svg></button>
+        <span id="curTime" class="time">0:00</span>
+        <input id="seek" type="range" min="0" max="1000" value="0" disabled />
+        <span id="durTime" class="time">0:00</span>
+        <input id="vol" type="range" min="0" max="1" step="0.01" value="0.9" class="vol" title="Volume" />
+      </div>
+
+      <div class="speed" id="speedRow">
+        <span class="speed-k">Speed</span>
+        <input id="speed" type="range" min="0.5" max="2" step="0.01" value="1" title="Playback speed: pitch follows the speed, like a turntable · double-click to reset · [ ] \ on the keyboard" />
+        <button type="button" id="speedReset" class="speed-v" title="Back to 1×"><span id="speedVal">1.00×</span> <span id="speedSt">±0 st</span></button>
+        <div class="speed-opts">
+          <span class="speed-presets" id="speedPresets"><button type="button" data-r="0.8">0.8×</button><button type="button" data-r="0.9">0.9×</button><button type="button" data-r="1">1×</button><button type="button" data-r="1.1">1.1×</button><button type="button" data-r="1.25">1.25×</button><button type="button" data-r="1.5">1.5×</button></span>
+          <label class="check small" title="Snap the slider to whole semitones, so the song lands in a real key"><input id="speedSnap" type="checkbox" /> Semitones</label>
+          <span id="speedBpm" class="muted small"></span>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span class="k">BPM</span><span id="bpmVal" class="v">—</span><span id="bpmSrc" class="s"></span></div>
+        <div class="stat claude-only"><span class="k">Key</span><span id="keyVal" class="v">—</span><span id="sigVal" class="s"></span></div>
+        <div class="stat"><span class="k">Peak</span><span id="peakHz" class="v mono">— Hz</span><span id="peakNote" class="s"></span></div>
+        <div class="stat claude-only"><span class="k">Guitar</span><span id="gtrVal" class="v">—</span><span id="genreVal" class="s"></span></div>
+      </div>
+      <div id="analysisStatus" class="status"></div>
+
+      <details id="moises" class="moises desktop-only">
+        <summary><span class="ms-title"><svg class="ic" aria-hidden="true"><use href="#i-split" /></svg> Splitter</span><span class="muted small">Filter out vocals, drums, bass or the rest</span><span class="ms-caret" aria-hidden="true"></span></summary>
+        <div class="ms-body">
+          <div class="ms-head">
+            <button type="button" id="msSeparate" class="btn icon primary" disabled title="Split into stems" aria-label="Split into stems"><svg class="ic" aria-hidden="true"><use href="#i-split" /></svg></button>
+            <button type="button" id="msReset" class="btn icon ghost" title="All stems back on at full volume" aria-label="Reset stems"><svg class="ic" aria-hidden="true"><use href="#i-reset" /></svg></button>
+          </div>
+          <div id="msProgress" class="ms-progress" hidden><div></div></div>
+          <div id="msStatus" class="status"></div>
+          <div id="msStems" class="ms-stems"></div>
+          <div class="ms-foot">
+            <span id="msCacheInfo" class="muted small"></span>
+            <button type="button" id="msClearCache" class="btn icon ghost small-btn" title="Clear the stem cache: delete all separated stems saved on this computer" aria-label="Clear stem cache"><svg class="ic" aria-hidden="true"><use href="#i-trash" /></svg></button>
+          </div>
+        </div>
+      </details>
+
+      <div class="lyrics-tools">
+        <label class="btn icon" title="Upload lyrics (.lrc or .txt)" aria-label="Upload lyrics"><svg class="ic" aria-hidden="true"><use href="#i-doc-up" /></svg><input id="lyricsInput" type="file" accept=".lrc,.txt,text/plain" hidden /></label>
+        <div id="lyrModeSeg" class="seg seg-sm" title="Auto: Claude finds the lyrics. Manual: you pick them on LRCLIB."><button type="button" data-m="auto">Auto</button><button type="button" data-m="manual">Manual</button></div>
+        <button id="findLyricsBtn" class="btn icon" disabled aria-label="Find lyrics"><svg class="ic" aria-hidden="true"><use href="#i-magic" /></svg></button>
+        <button id="syncBtn" class="btn icon" disabled title="Auto-sync: Claude estimates timestamps for plain-text lyrics" aria-label="Auto-sync"><svg class="ic" aria-hidden="true"><use href="#i-clock" /></svg></button>
+        <div class="tr-wrap">
+          <button type="button" id="trMenuBtn" class="btn tr-menu-btn" aria-haspopup="true" aria-expanded="false" title="Translation: translate the lyrics or show how they sound"><svg class="ic" aria-hidden="true"><use href="#i-translate" /></svg><span id="trMenuLang"></span><svg class="ic" aria-hidden="true"><use href="#i-chev" /></svg></button>
+          <div id="trMenu" class="tr-menu" hidden>
+            <div class="tr-menu-h">Translation</div>
+            <label class="tr-row"><span>Language</span>
+              <select id="langSel">
+                <option>English</option><option>Russian</option><option>Uzbek</option><option>Spanish</option>
+                <option>German</option><option>French</option><option>Turkish</option><option>Japanese</option>
+                <option>Korean</option><option>Chinese</option><option>Arabic</option><option value="">Off</option>
+              </select></label>
+            <button type="button" id="translateBtn" class="btn primary tr-go" disabled title="Translate the lyrics"><svg class="ic" aria-hidden="true"><use href="#i-translate" /></svg>Translate</button>
+            <label class="check small" title="Rhyming, singable translation that keeps the rhythm"><input id="freestyleChk" type="checkbox" /> Freestyle <span class="muted">· rhymes, singable</span></label>
+            <label class="check small" title="Show how each foreign line sounds, spelled for your translation language — e.g. hello world [halou wo'rld]"><input id="pronounceChk" type="checkbox" /> Pronounce <span class="muted">· how it sounds</span></label>
+          </div>
+        </div>
+        <button type="button" id="emoBtn" class="btn emo-btn" disabled aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-emo" /></svg>Emotion-ize<span id="emoMode" class="emo-mode"></span></button>
+        <div id="emoModeSeg" class="seg seg-sm emo-seg" title="Classic: !  ?  ?!  ...  ~   ·   Kaomoji: T_T  :3  <3  :D  XD"><button type="button" data-m="classic">Classic</button><button type="button" data-m="kaomoji">Kaomoji</button></div>
+        <button id="savedLyricsBtn" class="btn icon ghost" title="Saved lyrics: every song whose lyrics SongStar remembers" aria-label="Saved lyrics"><svg class="ic" aria-hidden="true"><use href="#i-bookmark" /></svg></button>
+      </div>
+      <div id="lyricsStatus" class="status"></div>
+    </section>
+
+    <section class="panel lyrics-panel">
+      <div id="lyrics" class="lyrics"><div class="placeholder">Lyrics will appear here.<br><span class="muted small">Upload a .lrc / .txt file or let Claude find them with the ✦ button.</span></div></div>
+    </section>
+
+    <section class="panel tabs-panel">
+      <div class="panel-head"><h2>Guitar</h2><button type="button" id="gtrHide" class="btn icon ghost small-btn" title="Hide the guitar panel (bring it back with the guitar button at the top)" aria-label="Hide"><svg class="ic" aria-hidden="true"><use href="#i-close" /></svg></button></div>
+      <div id="tabsStatus" class="status"></div>
+      <div id="tabs" class="tabs"><p class="muted small">Chords, tuning and tabs show up here after a song is loaded.</p></div>
+    </section>
+  </main>
+
+  <div id="music" class="music desktop-only">
+    <nav id="mSide" class="m-side">
+      <div class="m-search"><button type="button" id="mBack" class="m-back" title="Back" disabled>‹</button><input id="mSearch" type="search" placeholder="Search, or paste a link" title="Search songs, artists, albums and playlists, or paste a Yandex Music link" autocomplete="off" spellcheck="false" /></div>
+      <div class="m-nav">
+        <button data-nav="home"><span class="m-ic">⌂</span>Home</button>
+        <button data-nav="vibe"><span class="m-ic m-ic-vibe"></span>My Vibe</button>
+        <button data-nav="browse"><span class="m-ic">▦</span>Browse</button>
+        <button data-nav="magnifier" title="Find a song by a line of its lyrics"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-mag" /></svg></span>Magnifier</button>
+        <h4>Library</h4>
+        <button data-nav="liked"><span class="m-ic">♥</span>Liked Songs</button>
+        <button data-nav="albums"><span class="m-ic">◉</span>Albums</button>
+        <button data-nav="artists"><span class="m-ic">☺</span>Artists</button>
+        <button data-nav="playlists"><span class="m-ic">≡</span>Playlists</button>
+        <h4 id="mPlHead" hidden>Your playlists</h4>
+        <div id="mPlaylists" class="m-pls"></div>
+      </div>
+      <div id="mAcct" class="m-acct"></div>
+    </nav>
+    <section id="mMain" class="m-main"></section>
+    <div class="m-bar">
+      <div id="mBarHint" class="m-bar-hint muted small">Click a song to hear a 30-second preview · double-click or press the Board button to play it all</div>
+      <div id="mBarPv" class="m-bar-pv" hidden>
+        <img id="mBarImg" alt="" />
+        <div class="m-bar-tt"><b id="mBarTitle"></b><span id="mBarArtist" class="muted small"></span></div>
+        <button type="button" id="mBarPlay" class="play small-play">▶</button>
+        <div class="m-bar-prog"><div id="mBarFill"></div></div>
+        <span id="mBarTime" class="muted small mono">0:30</span>
+        <button type="button" id="mBarLike" class="m-heart" title="Liked Songs">♡</button>
+        <button type="button" id="mBarSend" class="btn icon primary" title="Play the whole song on the Board" aria-label="Play on Board"><svg class="ic" aria-hidden="true"><use href="#i-board" /></svg></button>
+        <button type="button" id="mBarClose" class="btn icon ghost small-btn" title="Stop the preview (Esc)" aria-label="Stop the preview"><svg class="ic" aria-hidden="true"><use href="#i-close" /></svg></button>
+      </div>
+      <div id="mBarBoard" class="m-bar-board" hidden>
+        <span class="muted small">On the Board</span>
+        <button type="button" id="mBarBoardPlay" class="m-bb-play">▶</button>
+        <button type="button" id="mBarBoardOpen" class="m-bb-open" title="Open the Board"><span id="mBarBoardTitle"></span> ›</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="spectrum-bar">
+    <canvas id="spectrum"></canvas>
+  </footer>
+
+  <div id="eqScreen" class="eqs" data-covers-glass hidden>
+    <div class="eqs-panel" role="dialog" aria-label="Equalizer">
+      <div class="eq-top">
+        <span class="eqs-label">Equalizer</span>
+        <label class="check small" title="Turn off to compare with the untouched sound"><input id="eqOn" type="checkbox" /> On</label>
+        <span id="eqPresetName" class="eq-name"></span>
+        <button type="button" id="eqReset" class="btn icon ghost" title="Reset: set all bands to 0 dB" aria-label="Reset"><svg class="ic" aria-hidden="true"><use href="#i-reset" /></svg></button>
+      </div>
+      <div id="eqEars" class="eq-ears" hidden aria-live="polite"><div class="eq-bubble"><span class="eq-typing"><i></i><i></i><i></i></span><span class="eq-msg"></span></div></div>
+      <canvas id="eqCurve" class="eq-curve"></canvas>
+      <div id="eqSliders" class="eq-sliders"></div>
+      <h3 class="eq-h">Presets</h3>
+      <div id="eqBasic" class="eq-presets"></div>
+      <h3 class="eq-h">Headphones <span class="muted small">· approximate corrections toward the Harman target</span></h3>
+      <div id="eqBrand" class="eq-presets"></div>
+      <div class="eqs-actions"><button type="button" id="eqDone" class="btn primary eqs-done">Done</button></div>
+    </div>
+  </div>
+
+  <aside id="tvMenu" class="tv-menu" hidden aria-label="What the TV shows">
+    <button type="button" id="tvHead" class="tv-head">
+      <span class="cast-ic" aria-hidden="true"></span>
+      <span class="tv-title"><b>On the TV</b><span class="muted small"><span id="tvKind"></span> · <span id="tvName"></span></span></span>
+      <span class="tv-caret" aria-hidden="true"></span>
+    </button>
+    <div class="tv-body">
+      <div id="tvToggles" class="tv-toggles"></div>
+      <label class="tv-row"><span><span class="tv-l">Background</span><span class="tv-h">Theme colours, mood, or a blink on the beat</span></span>
+        <select id="tvBg"><option value="theme">Theme</option><option value="mood">Mood</option><option value="bpm">BPM blink</option></select></label>
+      <label class="tv-row"><span><span class="tv-l">Lyrics font</span><span class="tv-h">Also the 3 · 2 · 1 countdown</span></span>
+        <select id="tvFont"></select></label>
+      <p id="tvHint" class="muted small tv-hint"></p>
+      <button type="button" id="tvStop" class="btn danger small-btn">Stop casting</button>
+    </div>
+  </aside>
+
+  <div id="drop" class="drop">Drop lyrics or artwork</div>
+  <div id="blocker" class="safe-ov" hidden role="alertdialog" aria-modal="true" aria-labelledby="blkTitle">
+    <div class="safe-ov-card">
+      <svg class="safe-ov-ic" aria-hidden="true"><use id="blkIcon" href="#i-shield" /></svg>
+      <h2 id="blkTitle"></h2>
+      <p id="blkSub" class="muted small"></p>
+      <div class="safe-ov-bar"><div id="blkFill"></div></div>
+      <button type="button" id="blkBtn" class="btn"></button>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <dialog id="langAsk">
+    <form method="dialog">
+      <h2>What language are the lyrics in?</h2>
+      <p class="muted small">Claude uses this to find the right lyrics. If they're not in your translation language, a small translation appears under each line. Not sure? Leave it empty and Claude detects it. No vocals? Press Instrumental.</p>
+      <input id="origLang" list="langList" placeholder="Type a language, e.g. Uzbek, Korean, Spanish…" autocomplete="off" />
+      <datalist id="langList">
+        <option>English</option><option>Russian</option><option>Uzbek</option><option>Spanish</option><option>Portuguese</option>
+        <option>German</option><option>French</option><option>Italian</option><option>Turkish</option><option>Japanese</option>
+        <option>Korean</option><option>Chinese</option><option>Arabic</option><option>Hindi</option><option>Kazakh</option>
+        <option>Ukrainian</option><option>Persian</option>
+      </datalist>
+      <div class="dialog-actions">
+        <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn" value="instrumental" title="This song has no vocals: show it as instrumental instead of searching for lyrics"><svg class="inst-btn-ic" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="5" width="12" height="22" rx="6" /><path d="M11 23a13 13 0 0 0 26 0" /><path d="M24 36v7M17 43h14" /></g><path d="M9 7l30 34" fill="none" stroke="var(--g1)" stroke-width="5" stroke-linecap="round" /></svg>Instrumental</button>
+        <button id="origLangOk" class="btn primary" value="ok">Continue</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="lrcDlg" class="lrc-dlg">
+    <form id="lrcForm" method="dialog">
+      <h2>Pick the lyrics on LRCLIB</h2>
+      <p class="muted small">Search LRCLIB's lyrics library and choose the right version. Synced lyrics move with the song; a length that matches your song (✓) is usually the right one.</p>
+      <div class="lrc-search">
+        <input id="lrcQuery" placeholder="Artist and title…" autocomplete="off" spellcheck="false" />
+        <button class="btn primary" value="go">Search</button>
+      </div>
+      <div id="lrcStatus" class="status"></div>
+      <div class="lrc-body">
+        <ul id="lrcResults" class="lrc-results"></ul>
+        <pre id="lrcPreview" class="lrc-preview"></pre>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn" value="instrumental" title="This song has no vocals">Instrumental</button>
+        <button id="lrcUse" class="btn primary" value="use" disabled>Use these lyrics</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="slDlg" class="sl-dlg">
+    <form method="dialog">
+      <div class="sl-head"><h2>Saved lyrics</h2><span id="slCount" class="muted small"></span></div>
+      <input id="slSearch" type="search" placeholder="Search saved songs…" autocomplete="off" spellcheck="false" />
+      <div class="sl-body">
+        <ul id="slList" class="sl-list"></ul>
+        <div class="sl-side">
+          <p id="slEmpty" class="muted small">Pick a song to see its saved lyrics.</p>
+          <div id="slDetail" hidden>
+            <h3 id="slTitle"></h3>
+            <p id="slArtist" class="muted small"></p>
+            <dl id="slMeta" class="sl-meta"></dl>
+            <div class="sl-acts">
+              <select id="slTr" title="Show a saved translation"></select>
+              <button type="button" id="slPlay" class="btn icon primary small-btn" title="Play on the Board" aria-label="Play on Board"><svg class="ic" aria-hidden="true"><use href="#i-board" /></svg></button>
+              <button type="button" id="slDelete" class="btn icon small-btn" title="Forget this song" aria-label="Forget this song"><svg class="ic" aria-hidden="true"><use href="#i-trash" /></svg></button>
+            </div>
+            <pre id="slText" class="lrc-preview sl-text"></pre>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-actions sl-foot">
+        <button type="button" id="slClear" class="btn ghost">Forget all…</button>
+        <span id="slClearSure" class="sl-sure" hidden><span class="small">Forget every saved lyric?</span><button type="button" id="slClearNo" class="btn ghost small-btn">Keep</button><button type="button" id="slClearYes" class="btn danger small-btn">Forget all</button></span>
+        <button class="btn primary" value="close">Done</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="msClearDlg">
+    <form method="dialog">
+      <h2>Clear the Splitter stem cache?</h2>
+      <p id="msClearSize" class="small"></p>
+      <p class="muted small">SongStar keeps the stems of the last 12 songs you separated, so they load instantly next time.</p>
+      <p class="small"><b>Downside:</b> every song you open again has to be separated from scratch. On a CPU that takes about half the song's length, and the fans and battery work hard while it runs. A separation that is running now stops too.</p>
+      <p class="muted small">The stems already loaded for the current song keep playing until you open another song. The separation model stays installed.</p>
+      <div class="dialog-actions">
+        <button class="btn ghost" value="cancel" formnovalidate autofocus>Keep cache</button>
+        <button class="btn danger" value="clear">Clear cache</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="castDlg">
+    <form id="castForm" method="dialog">
+      <h2><span class="cast-ic big" aria-hidden="true"></span>Cast to a TV</h2>
+      <div id="castNow" class="cast-now" hidden>
+        <span>Casting to <b id="castNowName"></b></span>
+        <button class="btn danger" value="stop">Stop casting</button>
+      </div>
+      <div class="sstv ios-only">
+        <div class="cast-head"><span class="muted small"><b>SongStar TV</b> · open SongStar TV on your Google TV and type the code it shows</span></div>
+        <div class="sstv-row"><input id="tvCode" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0000" autocomplete="one-time-code" aria-label="SongStar TV code" /><button class="btn primary" value="tv">Connect</button></div>
+      </div>
+      <div class="cast-head"><span class="muted small">Chromecasts and TVs with Chromecast built in on your network</span><button type="button" id="castRefresh" class="btn icon ghost small-btn" title="Search again" aria-label="Search again"><svg class="ic" aria-hidden="true"><use href="#i-reset" /></svg></button></div>
+      <div id="castStatus" class="status"></div>
+      <ul id="castList" class="cast-list"></ul>
+      <div id="mcBox" hidden>
+        <div class="cast-head"><span class="muted small"><b>Miracast</b> (Wi-Fi Direct) · the TV mirrors SongStar: cover, lyrics, star and sound, EQ and Splitter included</span></div>
+        <div id="mcStatus" class="status"></div>
+        <ul id="mcList" class="cast-list"></ul>
+      </div>
+      <div class="cast-manual">
+        <input id="castIp" placeholder="Not listed? Type its IP, e.g. 192.168.1.20" autocomplete="off" spellcheck="false" />
+        <button class="btn" value="ip">Connect</button>
+      </div>
+      <p class="muted small cast-note">Chromecast: the TV plays the original song, so the EQ and Splitter stems only change this computer's sound. The TV downloads the song from this computer on port 8766, so a firewall has to allow it (<code>sudo ufw allow 8766/tcp</code>).</p>
+      <div class="dialog-actions"><button class="btn ghost" value="cancel" formnovalidate>Close</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="settings">
+    <form method="dialog">
+      <h2>Settings</h2>
+      <div class="dtabs">
+        <button type="button" class="dtab on" data-page="pgGeneral">General</button>
+        <button type="button" class="dtab" data-page="pgAppearance">Appearance</button>
+        <button type="button" class="dtab" data-page="pgFonts">Lyrics font</button>
+        <button type="button" class="dtab" data-page="pgLayout">Layout</button>
+      </div>
+      <div id="pgAppearance" class="dpage" hidden>
+        <label class="check"><input id="artColorsChk" type="checkbox" /> Colors from the artwork: the song's cover picks the accent and background colors</label>
+        <label class="check"><input id="artBgChk" type="checkbox" /> Blurred artwork behind the glass</label>
+        <p class="muted small">Pick a theme. It applies right away (and is used when a song has no colorful artwork).</p>
+        <div id="themeGrid" class="themes"></div>
+      </div>
+      <div id="pgLayout" class="dpage" hidden>
+        <p class="muted small">Show or hide parts of the app. Changes apply right away.</p>
+        <div id="uiToggles" class="ui-toggles"></div>
+      </div>
+      <div id="pgFonts" class="dpage" hidden>
+        <p class="muted small">The font of the lyrics and of the interlude's 3 · 2 · 1 countdown. All fonts are built in and work offline.</p>
+        <div id="fontGrid" class="fonts"></div>
+      </div>
+      <div id="pgGeneral" class="dpage">
+      <p id="backendInfo" class="muted small"></p>
+      <label class="field desktop-only claude-only">Claude CLI path <input id="cliPath" placeholder="claude" /></label>
+      <p class="field desktop-only">Stem separation <span id="demucsInfo" class="muted small"></span><input id="demucsPath" hidden /></p>
+      <label class="field desktop-only">Yandex Music token (only if the Log in button in Music doesn't work) <span id="ymInfo" class="muted small"></span><input id="ymToken" type="password" placeholder="OAuth token" autocomplete="off" spellcheck="false" /></label>
+      <p class="field ios-only">Apple Intelligence <span id="aiInfo" class="muted small"></span></p>
+      <label class="field ios-only">OpenRouter API key <span class="muted small">· Emotion-ize when Apple Intelligence isn't available</span><input id="orKey" type="password" placeholder="sk-or-…" autocomplete="off" spellcheck="false" /></label>
+      <label class="field ios-only">OpenRouter model <input id="orModel" placeholder="openrouter/auto" autocomplete="off" spellcheck="false" /></label>
+      <label class="field api-only">Anthropic API key <input id="apiKey" type="password" placeholder="sk-ant-…" /></label>
+      <label class="field api-only">Model <input id="model" placeholder="claude-sonnet-5-5" /></label>
+      <label class="check auto-claude"><input id="autoClaude" type="checkbox" /> Run BPM, tabs, lyrics and translation automatically when a song loads</label>
+      <p class="field">Lyrics you've found, picked or uploaded are remembered for each song. <button type="button" id="lyrCacheBtn" class="btn ghost small-btn">Saved lyrics…</button></p>
+      <p id="appVer" class="muted small ios-only"></p>
+      </div>
+      <div class="dialog-actions"><button class="btn primary" value="save">Save</button></div>
+    </form>
+  </dialog>
+
+</body>
+</html>

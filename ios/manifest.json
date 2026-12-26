@@ -1,0 +1,272 @@
+{
+ "build": 69,
+ "version": "0.23.0",
+ "name": "Donut",
+ "native": "7976b27c545d11f0",
+ "files": [
+  {
+   "p": "assets/APEv2Parser-DyixTVtr.js",
+   "h": "160eccdfe2011cb1841b459e8d390ea241cbdf0ff449c4eb308cbb96b88eb30c"
+  },
+  {
+   "p": "assets/AbstractID3Parser-9xm5dN-u.js",
+   "h": "6f9ce406c982e172777131dd22cb8766758bad27566fd387f066e400efa2ab3c"
+  },
+  {
+   "p": "assets/AiffParser-BKpe_wZM.js",
+   "h": "8647f61b7aabd1a15fb6d7c6c4955f3200bb6c7f28156ef7da9a148a7581a9f5"
+  },
+  {
+   "p": "assets/AsfParser-Cqr051jI.js",
+   "h": "b7de5e1f6db2ac181b46da366daf10a10e5852346a2763da8d3d4efc5ab65729"
+  },
+  {
+   "p": "assets/BasicParser-CAKX4pyu.js",
+   "h": "e83493c56c36971c2ac252becf2eff4a616260fe90ab17bdc29eff90fe5cca53"
+  },
+  {
+   "p": "assets/BebasNeue-latin-9mHNbWWO.woff2",
+   "h": "a7c90c89240c134f7fdd33d40c000ec90b79d675ea53e8cc5a6d423c073de412"
+  },
+  {
+   "p": "assets/BebasNeue-latin-ext-DWiEslNC.woff2",
+   "h": "16c95ce45a2922f52551d38d565d14c92cf257b8f219c89613407d81fdd21a39"
+  },
+  {
+   "p": "assets/CafParser-C8xFXvds.js",
+   "h": "0cdbbf0cac7c415268e5f54a4237d6918b8fc41b8d62c002e841ed545f73673c"
+  },
+  {
+   "p": "assets/Caveat-cyrillic-D5lnP6kL.woff2",
+   "h": "6276a2f5a5554c16b422f00f114773a8d4013a81df18a338f7c216d80103c9af"
+  },
+  {
+   "p": "assets/Caveat-cyrillic-ext-DiMfzA-V.woff2",
+   "h": "4956ec7b19798cb8418f2e44349e90c0ab7310594350c4b9c2998dc092122d5a"
+  },
+  {
+   "p": "assets/Caveat-latin-C1hSzPvX.woff2",
+   "h": "891951df5e8b5b0f0bc760d31375405e795c666b5add70437de12d4a6482b33f"
+  },
+  {
+   "p": "assets/Caveat-latin-ext-Byk3UhVp.woff2",
+   "h": "f626b95c1efa95cf6b7c9b043d3bbe8862b6abbe5f55a082102f33f7de2fd4f9"
+  },
+  {
+   "p": "assets/Comfortaa-cyrillic-BOAN1FIp.woff2",
+   "h": "6b45c42465ccac4ca027469cbeca91a22250be29aca6b1ce451e1f9f83e33671"
+  },
+  {
+   "p": "assets/Comfortaa-cyrillic-ext-ChC7iG9O.woff2",
+   "h": "55eb01e9760f8ccf2c06c451960e23e5bafdf53613e02a45b3ef5f7c0d1f9a37"
+  },
+  {
+   "p": "assets/Comfortaa-latin-0N4kuzE-.woff2",
+   "h": "6c73b639fbea04e658ae383a352904d2ef3b0e0810043c78a04455d0fc3759a5"
+  },
+  {
+   "p": "assets/Comfortaa-latin-ext-CWxWgpTt.woff2",
+   "h": "04a638f620eb84c57aecc01f896349f490bd9ac5fe0e3127674daa86c8628ccf"
+  },
+  {
+   "p": "assets/DsdiffParser-Bt81NXMb.js",
+   "h": "7c456b3e2640e1987a8752c3d53b39838a168ac35f8b9233ac3cc7b9a57a77d2"
+  },
+  {
+   "p": "assets/DsfParser-CsEriy5J.js",
+   "h": "246401a9c758bcada0a0370e0a9e2207f6bc8a89f17fd3cae2edc8a14d33fe60"
+  },
+  {
+   "p": "assets/EmbeddedID3v2-C8jVWydA.js",
+   "h": "a6c5ce6d503f9703a9d6c3055d0166e3c4cc6e5fd37b03413140551891643ad2"
+  },
+  {
+   "p": "assets/FlacParser-L2uzutnr.js",
+   "h": "5a38d4e3882e01b198e7bd32e3f07b4e42160f7d19f91945e8a13637047173ec"
+  },
+  {
+   "p": "assets/ID3v2Parser-C3s0XwZW.js",
+   "h": "5f17972e1bc96544d7a0a8e00ad21fddd982f3960f80fe0293106c22e24f2a21"
+  },
+  {
+   "p": "assets/Lobster-cyrillic-DeMp0mA3.woff2",
+   "h": "738fd39c3bd07649e0bceb56a847ce07c736799e7212c6570c3644d68188012b"
+  },
+  {
+   "p": "assets/Lobster-cyrillic-ext-CAda7jDo.woff2",
+   "h": "b306ff4a03b57d52960c21b0e741620417368794b61e358713fc86cfca41a55d"
+  },
+  {
+   "p": "assets/Lobster-latin-VmWungf4.woff2",
+   "h": "aed68c73817364906ff95d97be87246d106bd38d5e4397e4866ec831ee22f7ba"
+  },
+  {
+   "p": "assets/Lobster-latin-ext-CBN1Kyd4.woff2",
+   "h": "51a1f5b28cbdc742ecaeeabf5fed74d0446b0b1cebdd6bbf6cd93ecc36b16629"
+  },
+  {
+   "p": "assets/MP4Parser-8j9nOQzm.js",
+   "h": "36061ebef594d31066d4bd4d8975ad6c84961c431aeff78c4e0a86e7ad34d03d"
+  },
+  {
+   "p": "assets/MatroskaParser-7o4YhQqi.js",
+   "h": "1d129202e7d3ad334b3835a79d44d578ff8b002d6e034951e67fcee536382cc4"
+  },
+  {
+   "p": "assets/Montserrat-cyrillic-EAA9jha_.woff2",
+   "h": "a187b077090fe8ae3fd2d7496aabbeae604819c718a282e0afc92df72b450766"
+  },
+  {
+   "p": "assets/Montserrat-cyrillic-ext-CO5hGrJv.woff2",
+   "h": "0f7f5f2fbb4eae126790fe6f01659ab3ee0806e8038a941908e893020569f51a"
+  },
+  {
+   "p": "assets/Montserrat-latin-ext-BsZE-iaG.woff2",
+   "h": "54d9a78b7ff60b689ad9f3017ffac8547b5d871afec733f6c1c3ae36577ee504"
+  },
+  {
+   "p": "assets/Montserrat-latin-l_AIctKy.woff2",
+   "h": "06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879"
+  },
+  {
+   "p": "assets/MpegParser-JjV2isTX.js",
+   "h": "87f30fc782654a30105bb8de6704a2731f0937350d00ef3ca4e123e01ab17ad0"
+  },
+  {
+   "p": "assets/MusepackParser-DwRX8nly.js",
+   "h": "627a8942017b3b6d12f685f03186ccd41994c78d83c03d5f04507987df548518"
+  },
+  {
+   "p": "assets/OggParser-BCoZ9utv.js",
+   "h": "5c804504af6600b702bf48b97723733b50675643d85cfa32d3b0cf3d08e1a553"
+  },
+  {
+   "p": "assets/Oswald-cyrillic-BSPNd759.woff2",
+   "h": "95c3d8d1db01b5ecd85b0d90aa81d39d24231f74de28c7418cfd8c08261fe929"
+  },
+  {
+   "p": "assets/Oswald-cyrillic-ext-Bh-246-H.woff2",
+   "h": "fd48ff70d399cc905ec878993b1a72b6c0a4863c46118ec413e01e1fdc3127c3"
+  },
+  {
+   "p": "assets/Oswald-latin-9AWb_KF-.woff2",
+   "h": "571f3457dab507b6f2ce5394d593ca015251b69fea81ab7a546bd2368e9fc3ed"
+  },
+  {
+   "p": "assets/Oswald-latin-ext-0aIcqSua.woff2",
+   "h": "99016932b273efa7d55b3a0ae9fe4babc6dbdcd7539f58a742697054f89b1142"
+  },
+  {
+   "p": "assets/Pacifico-cyrillic-DS5_g9Hw.woff2",
+   "h": "22689c7581814d097871b0aa7548c33bbde2fcbeccbf6b6709c6ce408c2fd500"
+  },
+  {
+   "p": "assets/Pacifico-cyrillic-ext-BuyJL26e.woff2",
+   "h": "566fd7603618daf7f459e309910de11bb292ef73a775142358c55bfcde43358a"
+  },
+  {
+   "p": "assets/Pacifico-latin-7HIToT7q.woff2",
+   "h": "99ec044ad9040a708e38f90ebd5984ca03fc46afeee26d5c77c4769c66ed89e2"
+  },
+  {
+   "p": "assets/Pacifico-latin-ext-Ba3kv-va.woff2",
+   "h": "0e2fe23a0a87bf572e6463b29ea7782e1898d87d6399698ad9fb40b676e13758"
+  },
+  {
+   "p": "assets/PlayfairDisplay-cyrillic-5WvUvBgz.woff2",
+   "h": "c108681cba6a9820bff52f4a1a4a1d9edf356b347bd79b7c61e916028e8a8b54"
+  },
+  {
+   "p": "assets/PlayfairDisplay-latin-BOwq7MWX.woff2",
+   "h": "e0c764a8e9e1cce92163c55bac4b2ad6cd4cf8c696ce2289ab5c41565e65b7e2"
+  },
+  {
+   "p": "assets/PlayfairDisplay-latin-ext-CT1r92Rl.woff2",
+   "h": "42898ad49a6b23f32b109243e1df596edf831015ed685f429e4dafbb181d599d"
+  },
+  {
+   "p": "assets/PressStart2P-cyrillic-DBn7fddJ.woff2",
+   "h": "c2a20dcb95ec8f4d1e8db6bd01dfedb669913f5e691e7baa3981b2d88a3b9ae3"
+  },
+  {
+   "p": "assets/PressStart2P-cyrillic-ext-CIYZrvmP.woff2",
+   "h": "954380ff6f96dcb0cde857bb1cb906401908729cfbdd98140174bb1965f025c7"
+  },
+  {
+   "p": "assets/PressStart2P-latin-_wFEWmAB.woff2",
+   "h": "afec86997fdaf54af1f59358fa2c1e2a0f1d04146edad18e5cd141d0384a7548"
+  },
+  {
+   "p": "assets/PressStart2P-latin-ext-DpfYvR5A.woff2",
+   "h": "3c7df3a15e173b8fa04ec9191171e72c314ddbac1b395e2b2e2092bb4f47cc8c"
+  },
+  {
+   "p": "assets/Rubik-cyrillic-DveCct9I.woff2",
+   "h": "bdb2b33ab916e9e7b42edb61f8aea5f5dd83ad773d6ee4e9b55665daf8954ce8"
+  },
+  {
+   "p": "assets/Rubik-cyrillic-ext-BjodpZir.woff2",
+   "h": "35e30483bb79be6fd8de0fec4e038fda9e637fc7337f6ff61418c7d08077878b"
+  },
+  {
+   "p": "assets/Rubik-latin-CnQIisVs.woff2",
+   "h": "691cd1d9b4c0cdf31a1dcf04259c86f92c85e69f6622abab7964d81e36890691"
+  },
+  {
+   "p": "assets/Rubik-latin-ext-OacczzuJ.woff2",
+   "h": "09472f217ad1ebb61a7669cf532f9f2f80685e07652ee862fde9a79665aef479"
+  },
+  {
+   "p": "assets/TokenizerView-Wd9Jl7QX.js",
+   "h": "4db97b5a0f6961d95f91255e18c19309dc2a46e78e812316b62c8e4fa0a18aae"
+  },
+  {
+   "p": "assets/Unbounded-cyrillic-C627f1f8.woff2",
+   "h": "e30bf6a6063b6a47232bbd657e24c7cf4fdaf76fc2c50d92d9ee63e2ad2087cf"
+  },
+  {
+   "p": "assets/Unbounded-latin-D5afBTBx.woff2",
+   "h": "22f9b928aa3928a896340422b54d690fbb5875c30eae4c106f029c61f2289fd6"
+  },
+  {
+   "p": "assets/Unbounded-latin-ext-D6H-S6MW.woff2",
+   "h": "845e1c9fe2e9a7bfbedfeb447fbeba4bc1b5ecd6246277910ccdaad35a7a532c"
+  },
+  {
+   "p": "assets/Util-PL7HM4ys.js",
+   "h": "d62057dc3676d54e2b1cdb3e322b72b394c8d43aa518a7b266ea96347b57ee0c"
+  },
+  {
+   "p": "assets/WavPackParser-U6ArOa-P.js",
+   "h": "ab5664346a8fa83fc0654d8f68d612907f23c5004ef83081d76200e2091b8e17"
+  },
+  {
+   "p": "assets/WaveParser-nbPDZZ8n.js",
+   "h": "ab2f3741c2e4f1f6203409d574d55e86a73b33d9fcab6633f7a167ec74d07865"
+  },
+  {
+   "p": "assets/index-C_1zYIcX.js",
+   "h": "990dcb055196dcb58f05f9f645aead3751613fead420315be4365b1e4a09a34f"
+  },
+  {
+   "p": "assets/index-DibkGQB8.css",
+   "h": "8a3b7f328f9ebc572ac688c02536a21f26988147830d7a463035ff9efd1bc5ce"
+  },
+  {
+   "p": "assets/rolldown-runtime-XKyaHtl9.js",
+   "h": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7"
+  },
+  {
+   "p": "cordova.js",
+   "h": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "p": "cordova_plugins.js",
+   "h": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "p": "index.html",
+   "h": "bf8d21917422424606a126e7a138eb0dc3bb2e469b06beb15903d1782fcd95c8"
+  }
+ ]
+}
